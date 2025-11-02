@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORMA</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        line-height: 1;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: blue;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .container {
+        text-align: center;
+        line-height: 1.6;
+    }
+
+    p {
+        font-size: 50px;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <p id="forma1">FORMA</p> 
+    <p id="reforma">REFORMA</p>
+    <p id="disforma">DISFORMA</p>
+    <p id="transforma">TRANSFORMA</p>
+    <p>CONFORMA</p>
+    <p id="palabra6">INFORMA</p>
+    <p id="forma2">FORMA</p> 
+</div>
+
+<script>
+    const palabra6 = document.getElementById("palabra6");
+    const disforma = document.getElementById("disforma");
+    const transforma = document.getElementById("transforma");
+    const todasPalabras = document.querySelectorAll(".container p");
+    const forma1 = document.getElementById("forma1");
+    const forma2 = document.getElementById("forma2");
+
+    palabra6.addEventListener("mouseenter", () => {
+        palabra6.dataset.original = palabra6.textContent;
+        const repeatCount = 5;
+        let repeatedText = "";
+        for (let i = 0; i < repeatCount; i++) {
+            repeatedText += " INFORMA";
+        }
+        palabra6.textContent = repeatedText.trim();
+        palabra6.style.color = "black";
+    });
+    palabra6.addEventListener("mouseleave", () => {
+        palabra6.textContent = palabra6.dataset.original;
+        palabra6.style.color = "white";
+    });
+
+    [forma1, forma2].forEach(palabra => {
+        palabra.addEventListener("mouseenter", () => {
+            todasPalabras.forEach(p => {
+                p.style.color = "orange"; 
+            });
+        });
+        palabra.addEventListener("mouseleave", () => {
+            todasPalabras.forEach(p => {
+                p.style.color = "white"; 
+            });
+        });
+    });
+
+    disforma.addEventListener("mouseenter", () => {
+        todasPalabras.forEach(p => p.style.color = "blue");
+    });
+    disforma.addEventListener("mouseleave", () => {
+        todasPalabras.forEach(p => p.style.color = "white");
+    });
+
+    reforma.addEventListener("mouseenter", () => {
+        todasPalabras.forEach(p => {
+            p.style.letterSpacing = "-10px"; 
+        });
+    });
+    reforma.addEventListener("mouseleave", () => {
+        todasPalabras.forEach(p => {
+            p.style.letterSpacing = "0px"; 
+        });
+    });
+
+
+    transforma.addEventListener("mouseenter", () => {
+        todasPalabras.forEach(p => {
+            p.style.letterSpacing = "10px"; 
+        });
+    });
+    transforma.addEventListener("mouseleave", () => {
+        todasPalabras.forEach(p => {
+            p.style.letterSpacing = "0px"; 
+        });
+    });
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
